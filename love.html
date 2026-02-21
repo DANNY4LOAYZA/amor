@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Jessica ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+/* Pantallas */
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Input */
+input{
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    text-align:center;
+    width:220px;
+    outline:none;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4b7d;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Sobre */
+.envelope{
+    width:320px;
+    height:220px;
+    background:white;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4b7d;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+}
+
+/* Carta pantalla completa */
+.fullLetter{
+    display:none;
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg,#ff512f,#dd2476);
+    color:white;
+    padding:40px;
+    box-sizing:border-box;
+    font-size:22px;
+    line-height:1.8;
+    overflow:auto;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation: float 5s linear forwards;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-100px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla 1 -->
+<div class="screen" id="screen1">
+    <h2>Escribe el nombre del amor de mi vida 💕</h2>
+    <input type="text" id="nameInput" placeholder="Empieza con J">
+    <button onclick="checkName()">Confirmar</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="screen" id="screen2" style="display:none;">
+    <h1>Es el amor de mi vida ❤️</h1>
+    <button onclick="showEnvelope()">Continuar</button>
+</div>
+
+<!-- Pantalla 3 -->
+<div class="screen" id="screen3" style="display:none;">
+    <div class="envelope" onclick="openLetter()">
+        Haz clic aquí 💌
+    </div>
+</div>
+
+<!-- Carta Pantalla Completa -->
+<div class="fullLetter" id="letter">
+Hola mi amor, quiero hablarte claro y desde el corazón, quiero que te sientas segura conmigo, que no tengas dudas de lo que siento ni de mis intenciones, sé que estamos lejos y que todavía no nos conocemos en persona, pero eso no hace que lo mío sea menos real, al contrario, si sigo aquí es porque de verdad me importas, quiero que confíes en mí, que sepas que no voy a desaparecer cuando las cosas se pongan difíciles, quiero estar contigo en tus momentos felices, apoyarte en tus metas, y también estar cuando tengas un mal día y necesites a alguien que te escuche, no prometo perfección, pero sí lealtad, respeto y constancia, quiero que cuando pienses en mí sientas tranquilidad, que digas él está conmigo y no me va a fallar, porque si decidí estar a tu lado, aunque sea a la distancia, es para hacerlo bien y demostrarte con hechos que puedes confiar en mí ❤️
+</div>
+
+<script>
+function checkName(){
+    let name = document.getElementById("nameInput").value.trim().toLowerCase();
+    if(name === "jessica"){
+        document.getElementById("screen1").style.display="none";
+        document.getElementById("screen2").style.display="flex";
+    } else{
+        alert("Ese no es el amor de mi vida 😌");
+    }
+}
+
+function showEnvelope(){
+    document.getElementById("screen2").style.display="none";
+    document.getElementById("screen3").style.display="flex";
+}
+
+function openLetter(){
+    document.getElementById("screen3").style.display="none";
+    let letter = document.getElementById("letter");
+    letter.style.display="block";
+
+    // Corazones automáticos infinitos
+    setInterval(createHeart, 400);
+}
+
+function createHeart(){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20 + Math.random()*30)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},5000);
+}
+</script>
+
+</body>
+</html>
